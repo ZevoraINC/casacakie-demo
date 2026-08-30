@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Cakie — Custom taarten uit Den Haag, 100% halal & vegetarisch</title>
+<meta name="description" content="Casa Cakie maakt custom taarten en sweet tables in Den Haag. 100% halal en vegetarisch. Jij stuurt je wensen door, wij maken het werkelijkheid.">
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#221826;
+  --cream:#FBF7F2;
+  --paper:#FFFFFF;
+  --lilac:#9B7BBD;
+  --lilac-deep:#7A5C9E;
+  --blush:#F3E6EC;
+  --muted:#7C7280;
+  --line:#E9E1D8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Switzer',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:'Sentient',Georgia,serif;font-weight:500;line-height:1.1}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ── nav ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(20px,4vw,48px);
+  background:linear-gradient(to bottom,rgba(251,247,242,.92),rgba(251,247,242,0));
+  backdrop-filter:blur(2px);
+}
+.nav .wordmark{font-family:'Sentient';font-size:22px;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.nav .wordmark em{font-style:italic;color:var(--lilac-deep)}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:600;font-size:15px;
+  background:var(--ink);color:var(--cream);border-radius:999px;
+  padding:13px 26px;transition:background .3s;
+  will-change:transform;
+}
+.btn:hover{background:var(--lilac-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* ── hero ── */
+.hero{
+  min-height:100svh;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);
+  align-items:center;
+  padding:120px clamp(20px,4vw,48px) 60px;
+  position:relative;
+}
+.hero .eyebrow{
+  font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--lilac-deep);font-weight:600;margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(42px,6.2vw,84px);
+  letter-spacing:-.01em;
+  margin-bottom:26px;
+}
+.hero h1 em{font-style:italic;color:var(--lilac-deep)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .wi{display:inline-block}
+.hero .sub{font-size:clamp(16px,1.4vw,19px);color:var(--muted);max-width:46ch;margin-bottom:36px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap}
+.hero .facts .f{font-size:13.5px;color:var(--muted)}
+.hero .facts .f b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.hero-visual{position:relative}
+.hero-visual .frame{
+  border-radius:200px 200px 24px 24px; /* boog: patisserie-vitrine */
+  overflow:hidden;
+  aspect-ratio:4/5;
+  box-shadow:0 30px 80px -30px rgba(34,24,38,.35);
+}
+.hero-visual .frame img{width:100%;height:100%;object-fit:cover}
+.bfly{position:absolute;width:34px;height:34px;pointer-events:none;opacity:.9}
+.bfly svg{width:100%;height:100%}
+.b1{top:4%;left:-6%}.b2{top:56%;right:-7%;width:26px}.b3{bottom:-3%;left:14%;width:22px}
+
+/* ── marquee ── */
+.marquee{
+  background:var(--ink);color:var(--cream);
+  overflow:hidden;white-space:nowrap;
+  padding:16px 0;
+}
+.marquee .track{display:inline-block;animation:mq 28s linear infinite}
+.marquee span{
+  font-family:'Sentient';font-size:20px;letter-spacing:.14em;
+  text-transform:uppercase;margin:0 22px;
+}
+.marquee .fly{color:var(--lilac);font-size:16px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── section basics ── */
+section{position:relative}
+.sect-head{
+  padding:clamp(70px,9vw,120px) clamp(20px,4vw,48px) clamp(30px,4vw,50px);
+  max-width:1200px;margin:0 auto;
+}
+.sect-head .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--lilac-deep);font-weight:600;margin-bottom:14px}
+.sect-head h2{font-size:clamp(32px,4.4vw,58px);letter-spacing:-.01em;max-width:20ch}
+.sect-head h2 em{font-style:italic;color:var(--lilac-deep)}
+
+/* ── gallery: horizontale vitrine ── */
+.pan-wrap{
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:24px;
+}
+body.anim .pan-wrap{overflow:hidden;padding-bottom:0}
+.pan-track{
+  display:flex;gap:clamp(16px,2vw,28px);
+  padding:0 clamp(20px,4vw,48px) 40px;
+  width:max-content;
+}
+.pan-card{
+  width:clamp(280px,30vw,420px);
+  flex-shrink:0;scroll-snap-align:center;
+}
+.pan-card .ph{
+  border-radius:170px 170px 20px 20px;
+  overflow:hidden;aspect-ratio:4/5;
+  background:var(--blush);
+}
+.pan-card.alt .ph{border-radius:20px 20px 170px 170px}
+.pan-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.pan-card:hover .ph img{transform:scale(1.04)}
+.pan-card figcaption{margin-top:14px;padding:0 6px}
+.pan-card figcaption b{font-family:'Sentient';font-size:19px;font-weight:500;display:block}
+.pan-card figcaption span{font-size:14px;color:var(--muted)}
+.pan-end{
+  width:clamp(280px,30vw,420px);flex-shrink:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  border-radius:170px 170px 20px 20px;
+  aspect-ratio:4/5;
+  background:var(--ink);color:var(--cream);
+  text-align:center;padding:30px;align-self:stretch;
+}
+.pan-end h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:10px}
+.pan-end h3 em{font-style:italic;color:var(--lilac)}
+.pan-end p{font-size:15px;color:#BFB6C4;margin-bottom:24px;max-width:26ch}
+
+/* ── werkwijze ── */
+.werkwijze{background:var(--blush)}
+.steps{
+  max-width:1200px;margin:0 auto;
+  padding:0 clamp(20px,4vw,48px) clamp(80px,10vw,130px);
+  display:grid;grid-template-columns:56px 1fr;gap:0 clamp(20px,3vw,40px);
+}
+.steps .rail{position:relative;grid-row:1/4}
+.steps .rail::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:rgba(34,24,38,.14);transform:translateX(-50%)}
+.steps .rail .line{position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:var(--lilac-deep);transform-origin:top;transform:translateX(-50%) scaleY(0)}
+body:not(.anim) .steps .rail .line{transform:translateX(-50%) scaleY(1)}
+.step-row{padding:26px 0;max-width:640px}
+.step-row .n{font-family:'Sentient';font-style:italic;font-size:16px;color:var(--lilac-deep);margin-bottom:6px}
+.step-row h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
+.step-row p{color:var(--muted);font-size:16px}
+.pill{
+  display:inline-block;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:500;margin:18px 8px 0 0;
+}
+
+/* ── over ── */
+.over{
+  max-width:1200px;margin:0 auto;
+  padding:clamp(80px,10vw,140px) clamp(20px,4vw,48px);
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);
+  align-items:center;
+}
+.over .ph{border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(34,24,38,.3)}
+.over blockquote{
+  font-family:'Sentient';font-style:italic;
+  font-size:clamp(26px,3.2vw,44px);line-height:1.25;letter-spacing:-.01em;
+}
+.over blockquote em{color:var(--lilac-deep)}
+.over .who{margin-top:22px;font-size:15px;color:var(--muted)}
+.over .who b{color:var(--ink)}
+
+/* ── finale ── */
+.finale{
+  background:var(--ink);color:var(--cream);
+  text-align:center;
+  padding:clamp(90px,12vw,160px) clamp(20px,4vw,48px);
+  position:relative;overflow:hidden;
+}
+.finale h2{font-size:clamp(36px,5.4vw,72px);max-width:16ch;margin:0 auto 18px}
+.finale h2 em{font-style:italic;color:var(--lilac)}
+.finale p{color:#BFB6C4;max-width:44ch;margin:0 auto 36px;font-size:17px}
+.finale .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.finale .btn{background:var(--cream);color:var(--ink)}
+.finale .btn:hover{background:var(--lilac)}
+.finale .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(251,247,242,.4)}
+.finale .btn.ghost:hover{background:rgba(251,247,242,.1)}
+.finale .bfly{opacity:.5}
+.fb1{top:14%;left:8%}.fb2{top:22%;right:10%;width:24px}.fb3{bottom:16%;left:16%;width:22px}.fb4{bottom:20%;right:18%}
+
+footer{
+  background:var(--ink);color:#8D8394;
+  text-align:center;font-size:13px;
+  padding:0 20px 34px;
+}
+footer a{color:#BFB6C4}
+
+/* ── reveals (alleen met JS/anim actief) ── */
+body.anim .reveal{opacity:0;transform:translateY(30px)}
+body.anim .hero h1 .wi{transform:translateY(112%)}
+body.anim .hero .eyebrow,body.anim .hero .sub,body.anim .hero .cta-row,body.anim .hero .facts{opacity:0}
+body.anim .hero-visual .frame{clip-path:inset(12% 8% 12% 8% round 200px 200px 24px 24px);opacity:0}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:104px;min-height:auto}
+  .hero-visual{order:-1;max-width:340px}
+  .hero-visual .frame{aspect-ratio:3.4/4}
+  .over{grid-template-columns:1fr}
+  .over .ph{max-width:420px}
+  .steps{grid-template-columns:34px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee .track{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="wordmark" href="#">Casa <em>Cakie</em></a>
+  <a class="btn" href="https://linktr.ee/casacakie" target="_blank" rel="noopener">Bestelformulier</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Den Haag · 100% halal &amp; vegetarisch</div>
+    <h1><span class="w"><span class="wi">Jouw</span></span> <span class="w"><span class="wi">wens,</span></span><br>
+        <span class="w"><span class="wi"><em>onze</em></span></span> <span class="w"><span class="wi"><em>taart.</em></span></span></h1>
+    <p class="sub">Custom taarten en sweet tables uit Den Haag — van bruidstaart tot verjaardagsklassieker. Alles 100% halal én vegetarisch.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://linktr.ee/casacakie" target="_blank" rel="noopener">Vul het bestelformulier in</a>
+      <a class="btn ghost" href="https://ig.me/m/casacakie" target="_blank" rel="noopener">Stuur een DM</a>
+    </div>
+    <div class="facts">
+      <div class="f"><b>100% halal</b> én vegetarisch</div>
+      <div class="f"><b>Den Haag</b> The Hague, NL</div>
+      <div class="f"><b>Ma &amp; di</b> gesloten</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="frame"><img src="assets/taart-vlinders-close.jpg" alt="Drielaagse vlindertaart in roze en crème van Casa Cakie"></div>
+    <div class="bfly b1"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#9B7BBD"/><path d="M20 21 L20 30" stroke="#221826" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div class="bfly b2"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#E9C7D4"/><path d="M20 21 L20 30" stroke="#221826" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div class="bfly b3"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#9B7BBD"/><path d="M20 21 L20 30" stroke="#221826" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Birthdays</span><span class="fly">✿</span><span>Bruidstaarten</span><span class="fly">✿</span><span>Sweet tables</span><span class="fly">✿</span><span>Den Haag</span><span class="fly">✿</span>
+    <span>Birthdays</span><span class="fly">✿</span><span>Bruidstaarten</span><span class="fly">✿</span><span>Sweet tables</span><span class="fly">✿</span><span>Den Haag</span><span class="fly">✿</span>
+  </div>
+</div>
+
+<!-- GALERIJ -->
+<section id="taarten">
+  <div class="sect-head">
+    <div class="eyebrow">Uit de vitrine</div>
+    <h2>Elke taart een <em>eigen verhaal.</em></h2>
+  </div>
+  <div class="pan-wrap" id="panWrap">
+    <div class="pan-track" id="panTrack">
+      <figure class="pan-card">
+        <div class="ph"><img src="assets/taart-vlinders-30.jpg" alt="Drielaagse ombre taart met roze vlinders en gouden 30-topper" loading="lazy"></div>
+        <figcaption><b>Butterfly ombre</b><span>drie lagen, van crème naar roze</span></figcaption>
+      </figure>
+      <figure class="pan-card alt">
+        <div class="ph"><img src="assets/taart-bruiloft-parels.jpg" alt="Witte bruidstaart met parels, rozen en initialen-topper" loading="lazy"></div>
+        <figcaption><b>Parel-bruidstaart</b><span>met initialen en zijderozen</span></figcaption>
+      </figure>
+      <figure class="pan-card">
+        <div class="ph"><img src="assets/taart-fortyfine.jpg" alt="Vintage taart met zwarte strikjes en de tekst Forty fine" loading="lazy"></div>
+        <figcaption><b>Forty &amp; fine</b><span>vintage piping, zwarte strikjes</span></figcaption>
+      </figure>
+      <figure class="pan-card alt">
+        <div class="ph"><img src="assets/sweettable-vlinders.jpg" alt="Sweet table met vlindertaart, cakesicles en cupcakes in lila en roze" loading="lazy"></div>
+        <figcaption><b>Sweet table</b><span>taart, treats en cakesicles in één thema</span></figcaption>
+      </figure>
+      <figure class="pan-card">
+        <div class="ph"><img src="assets/taart-twentyfine-hart.jpg" alt="Rode hartvormige taart met strikjes en de tekst Twenty fine" loading="lazy"></div>
+        <figcaption><b>Twenty fine</b><span>hartvorm in dieprood</span></figcaption>
+      </figure>
+      <figure class="pan-card alt">
+        <div class="ph"><img src="assets/taart-geslaagd.jpg" alt="Geslaagd-taart met vrolijke print en botercrème rand" loading="lazy"></div>
+        <figcaption><b>Geslaagd!</b><span>voor elke mijlpaal een taart</span></figcaption>
+      </figure>
+      <div class="pan-end">
+        <h3>Jouw taart <em>hier?</em></h3>
+        <p>Stuur je wensen door via het bestelformulier.</p>
+        <a class="btn" style="background:var(--cream);color:var(--ink)" href="https://linktr.ee/casacakie" target="_blank" rel="noopener">Begin je bestelling</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section class="werkwijze">
+  <div class="sect-head">
+    <div class="eyebrow">Zo werkt het</div>
+    <h2>Van idee naar <em>werkelijkheid.</em></h2>
+  </div>
+  <div class="steps">
+    <div class="rail"><div class="line" id="railLine"></div></div>
+    <div class="step-row reveal">
+      <div class="n">stap één</div>
+      <h3>Deel je wensen</h3>
+      <p>Vul het bestelformulier in of stuur een DM: thema, kleuren, aantal personen en de datum van je feest.</p>
+    </div>
+    <div class="step-row reveal">
+      <div class="n">stap twee</div>
+      <h3>Wij ontwerpen &amp; bakken</h3>
+      <p>Je taart wordt met de hand opgebouwd en gedecoreerd — altijd 100% halal en vegetarisch.</p>
+    </div>
+    <div class="step-row reveal">
+      <div class="n">stap drie</div>
+      <h3>Klaar voor je feest</h3>
+      <p>Je taart staat precies op tijd voor je klaar in Den Haag. Let op: maandag en dinsdag zijn we gesloten.</p>
+      <div>
+        <span class="pill">✿ 100% halal &amp; vegetarisch</span>
+        <span class="pill">✿ ma &amp; di gesloten</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVER -->
+<section class="over">
+  <div class="ph reveal" id="overPhoto"><img src="assets/taart-vlinders-30.jpg" alt="Vlindertaart van Casa Cakie" loading="lazy"></div>
+  <div>
+    <blockquote class="reveal">"Jij stuurt jouw wensen door, <em>wij maken het werkelijkheid.</em>"</blockquote>
+    <div class="who reveal"><b>Casa Cakie</b> · custom cakes, Den Haag</div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale">
+  <div class="bfly fb1"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#9B7BBD"/></svg></div>
+  <div class="bfly fb2"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#E9C7D4"/></svg></div>
+  <div class="bfly fb3"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#E9C7D4"/></svg></div>
+  <div class="bfly fb4"><svg viewBox="0 0 40 40"><path d="M20 22 C12 8 2 10 4 20 C5 27 14 27 20 22 C26 27 35 27 36 20 C38 10 28 8 20 22 Z" fill="#9B7BBD"/></svg></div>
+  <h2 class="reveal">Iets te <em>vieren?</em></h2>
+  <p class="reveal">Verjaardag, bruiloft of babyshower — stuur je wensen door en Casa Cakie maakt er iets moois van.</p>
+  <div class="cta-row reveal">
+    <a class="btn" href="https://linktr.ee/casacakie" target="_blank" rel="noopener">Vul het bestelformulier in</a>
+    <a class="btn ghost" href="https://www.instagram.com/casacakie/" target="_blank" rel="noopener">@casacakie</a>
+  </div>
+</section>
+
+<footer>
+  Conceptdemo door <a href="https://zevorainc.github.io/zevora-services/" target="_blank" rel="noopener">Zevora Services</a> · foto's © Casa Cakie
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.body.classList.add('anim');
+
+  /* hero-intro */
+  var tl = gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.to('.hero h1 .wi',{y:0,duration:.9,stagger:.08},.1)
+    .to('.hero .eyebrow',{opacity:1,duration:.6},.2)
+    .to('.hero-visual .frame',{opacity:1,clipPath:'inset(0% 0% 0% 0% round 200px 200px 24px 24px)',duration:1.1,ease:'power2.inOut'},.25)
+    .to('.hero .sub',{opacity:1,duration:.6},.55)
+    .to('.hero .cta-row',{opacity:1,duration:.6},.7)
+    .to('.hero .facts',{opacity:1,duration:.6},.85);
+
+  /* zwevende vlinders */
+  gsap.utils.toArray('.bfly').forEach(function(b,i){
+    gsap.to(b,{y:'+=14',rotation:i%2? -8:8,duration:2.6+i*.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  });
+
+  /* reveals */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 82%'}});
+  });
+
+  /* horizontale vitrine (desktop) */
+  ScrollTrigger.matchMedia({
+    '(min-width:861px)':function(){
+      var track = document.getElementById('panTrack');
+      var wrap  = document.getElementById('panWrap');
+      gsap.to(track,{
+        x:function(){ return -(track.scrollWidth - window.innerWidth); },
+        ease:'none',
+        scrollTrigger:{
+          trigger:wrap, start:'top top',
+          end:function(){ return '+=' + (track.scrollWidth - window.innerWidth); },
+          pin:true, scrub:1, invalidateOnRefresh:true
+        }
+      });
+    }
+  });
+
+  /* werkwijze-lijn groeit mee */
+  gsap.to('#railLine',{scaleY:1,ease:'none',
+    scrollTrigger:{trigger:'.steps',start:'top 70%',end:'bottom 60%',scrub:1}});
+
+  /* over-foto draait recht */
+  gsap.fromTo('#overPhoto',{rotation:-4},{rotation:0,ease:'none',
+    scrollTrigger:{trigger:'.over',start:'top 80%',end:'center 55%',scrub:1}});
+
+  /* magnetische knoppen */
+  if (window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.btn').forEach(function(btn){
+      var qx = gsap.quickTo(btn,'x',{duration:.35,ease:'power3'}),
+          qy = gsap.quickTo(btn,'y',{duration:.35,ease:'power3'});
+      btn.addEventListener('mousemove',function(e){
+        var r = btn.getBoundingClientRect();
+        qx((e.clientX - r.left - r.width/2)*.25);
+        qy((e.clientY - r.top - r.height/2)*.25);
+      });
+      btn.addEventListener('mouseleave',function(){ qx(0); qy(0); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
